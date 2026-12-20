@@ -2,7 +2,7 @@
     from trtos_flags import cc, SHARED, PROGRAM, STATIC"""
 import subprocess, sys
 
-CC = ["clang", "--target=wasm32", "-O2", "-nostdlib", "-matomics", "-mbulk-memory", "-Wall"]
+CC = ["clang", "--target=wasm32", "-O2", "-nostdlib", "-ffreestanding", "-matomics", "-mbulk-memory", "-Wall"]
 MEM = ["-Wl,--import-memory", "-Wl,--shared-memory", "-Wl,--max-memory=16777216", "-Wl,--no-entry"]
 SHARED = ["-fPIC", "-shared", *MEM]                                         # a library: lib<name>.so
 PROGRAM = ["-fPIC", "-Wl,-pie", "-Wl,--experimental-pic", *MEM]             # a program that finds its libraries at run time
